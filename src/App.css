@@ -4,11 +4,12 @@
   --deep: #285d4f;
   --deep-hover: #19493c;
   --line: #d7e1d8;
-  --paper: #fffefa;
+  --paper: #fff;
   --soft: #edf3ec;
   --radius: 1.5rem;
   --shadow: 0 1px 3px rgba(37, 69, 54, 0.08);
-  --bg: #f1f4ee;
+  --bg: #fff;
+  --serif: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
   --display: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
 }
 
@@ -50,7 +51,8 @@ h1, h2, .slide-card h3 {
 
 .top-bar h1 {
   margin-block: 0;
-  font-size: clamp(2rem, 6vw, 3rem);
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
   font-weight: 700;
 }
 
@@ -301,8 +303,8 @@ button:disabled { opacity: 0.48; cursor: not-allowed; }
 .site-menu ul { list-style: none; margin: -1rem 0 2rem; padding: 0; display: grid; gap: 0.5rem; }
 .site-menu button { width: 100%; text-align: left; background: #fffefa; color: inherit; border: 2px solid #c9d6c8; }
 .site-menu button[aria-current='page'] { background: #e7eee6; font-weight: 700; }
-.info-page { max-width: 44rem; margin: 0 auto 2rem; padding: clamp(1.25rem, 4vw, 2.5rem); background: #fffefa; border-radius: 1.5rem; }
-.info-page h2 { margin: 0 0 1.25rem; font-size: 2.2rem; }
+.info-page { max-width: 44rem; margin: 0 auto 2rem; padding: clamp(1.25rem, 4vw, 2.5rem); background: none; }
+.info-page h2 { margin: 0 0 1.25rem; font-family: var(--serif); font-size: clamp(1.75rem, 5vw, 2.5rem); }
 .info-page h3 { margin: 2rem 0 0.6rem; font-size: 1.6rem; }
 .info-page p, .info-page li { font-size: 1.15rem; line-height: 1.6; max-width: 60ch; }
 .info-page blockquote { margin: 0 0 1rem; padding-left: 1rem; border-left: 4px solid #c9d6c8; font-size: 1.1rem; line-height: 1.6; }
