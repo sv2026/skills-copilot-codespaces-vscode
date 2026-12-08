@@ -260,13 +260,13 @@ button:disabled { opacity: 0.48; cursor: not-allowed; }
 .emergency-box {
   margin-bottom: 1.5rem;
   padding: 1.25rem 1.5rem;
-  border: 2px solid #1f4d38;
+  border: 2px solid #8fc4a3;
   border-radius: 1.15rem;
-  background: #1f4d38;
-  color: #fff;
+  background: #d9efe0;
+  color: #17261f;
 }
-.emergency-box a { color: #f1f7f3; }
-.emergency-box .call-link { background: #f1f7f3; color: #1f4d38; }
+.emergency-box a { color: #17261f; }
+.emergency-box .call-link { background: #1f4d38; color: #fff; }
 .emergency-box h2 { margin: 0 0 0.75rem; font-size: 1.6rem; }
 .emergency-box ul { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; font-size: 1.15rem; }
 
