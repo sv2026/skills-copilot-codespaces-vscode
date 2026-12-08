@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import '@fontsource-variable/montserrat'
+import '@fontsource-variable/playfair-display'
 import './App.css'
 import { REVIEW_NEEDED_ITEMS, type ActionCard } from './resourceData'
 import { VisualWalkthrough } from './components/VisualWalkthrough'

@@ -285,10 +285,17 @@ button:disabled { opacity: 0.48; cursor: not-allowed; }
 
 .wizard-card .wizard-actions { margin-top: 3rem; }
 
-.brand-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-bottom: 2.5rem; }
+.brand-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; margin-bottom: 2.5rem; }
+.brand-row::after { content: ''; }
 .brand, .menu-button, .site-menu button { font-family: var(--display); }
-.brand { margin: 0; order: 2; font-size: clamp(2.25rem, 7vw, 3.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: var(--deep); }
-.menu-button { order: 1; min-height: 3.5rem; padding: 0.6rem 1.4rem; font-size: 1.25rem; font-weight: 700; }
+.brand { grid-column: 2; grid-row: 1; margin: 0; text-align: center; font-family: 'Playfair Display Variable', 'Playfair Display', Georgia, serif; font-size: clamp(2.75rem, 8vw, 4.5rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; color: var(--deep); }
+.menu-button { grid-column: 1; grid-row: 1; justify-self: start; min-height: 3.5rem; padding: 0.6rem 1.4rem; font-size: 1.25rem; font-weight: 700; }
+@media (max-width: 640px) {
+  .brand-row { grid-template-columns: 1fr; }
+  .menu-button, .brand { grid-column: 1; }
+  .menu-button { grid-row: 1; }
+  .brand { grid-row: 2; }
+}
 .site-menu { max-width: 24rem; }
 .site-menu button { font-size: 1.15rem; font-weight: 600; }
 .site-menu ul { list-style: none; margin: -1rem 0 2rem; padding: 0; display: grid; gap: 0.5rem; }
