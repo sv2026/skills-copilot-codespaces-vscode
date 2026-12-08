@@ -24,6 +24,7 @@ const TEXT = {
     power1: 'Abuse is often about control. The person makes you afraid so they stay in charge. Hitting is often used to keep that control.',
     power2: 'The wheel shows the ways it can happen. This is why leaving can be so hard. Help is out there.',
     wheelAlt: 'The Power and Control Wheel. Power and Control is in the middle. Around it are: coercion and threats, intimidation, emotional abuse, isolation, minimizing, denying and blaming, using children, male privilege, and economic abuse. Physical and sexual violence is the outer ring.',
+    wheelSrc: '/power-and-control-wheel.jpg',
     wheelCaption: 'Adapted from the Domestic Abuse Intervention Programs, as shared by Cleveland Clinic.',
     faultTitle: 'It is never your fault',
     fault: ['Nobody deserves to be hurt.', 'It can happen to anyone.', 'You are not alone. Ask for help.'],
@@ -54,8 +55,9 @@ const TEXT = {
     powerTitle: 'Poder y control',
     power1: 'El abuso casi siempre trata de control. La persona te da miedo para seguir al mando. Los golpes se usan muchas veces para mantener ese control.',
     power2: 'La rueda muestra las formas en que puede pasar. Por eso irse puede ser tan difícil. Hay ayuda disponible.',
-    wheelAlt: 'La Rueda de Poder y Control. En el centro dice Poder y Control. Alrededor están: coerción y amenazas, intimidación, abuso emocional, aislamiento, minimizar, negar y culpar, usar a los hijos, privilegio masculino y abuso económico. La violencia física y sexual es el anillo de afuera.',
-    wheelCaption: 'La rueda está en inglés. Adaptada de los Domestic Abuse Intervention Programs, compartida por Cleveland Clinic.',
+    wheelAlt: 'La Rueda de Poder y Control. En el centro dice Poder y Control. Alrededor están: intimidación, amenazas, abuso emocional, aislamiento, culpa, presión, control del dinero y usar tu género en tu contra.',
+    wheelSrc: '/rueda-de-poder-y-control.jpg',
+    wheelCaption: 'Imagen del Violence Intervention Program, basada en el modelo de los Domestic Abuse Intervention Programs.',
     faultTitle: 'Nunca es tu culpa',
     fault: ['Nadie merece que le hagan daño.', 'Le puede pasar a cualquiera.', 'No estás solo ni sola. Pide ayuda.'],
     helpTitle: 'Busca ayuda',
@@ -100,7 +102,7 @@ export function LearnPage({ lang }: { lang: Lang }) {
         <p>{x.power1}</p>
         <p>{x.power2}</p>
         <figure>
-          <img src="/power-and-control-wheel.jpg" alt={x.wheelAlt} />
+          <img src={x.wheelSrc} alt={x.wheelAlt} />
           <figcaption>{x.wheelCaption}</figcaption>
         </figure>
       </section>
