@@ -282,3 +282,18 @@ button:disabled { opacity: 0.48; cursor: not-allowed; }
 .step-controls button { flex: 1 1 10rem; }
 
 .wizard-card .wizard-actions { margin-top: 3rem; }
+
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.brand { margin: 0; font-size: 1.6rem; font-weight: 750; color: #48695b; }
+.menu-button { min-height: 2.75rem; }
+.site-menu ul { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: 0.5rem; }
+.site-menu button { width: 100%; text-align: left; font-size: 1.2rem; background: #fffefa; color: inherit; border: 2px solid #c9d6c8; }
+.site-menu button[aria-current='page'] { background: #e7eee6; font-weight: 700; }
+.info-page { max-width: 44rem; margin: 0 auto 2rem; padding: clamp(1.25rem, 4vw, 2.5rem); background: #fffefa; border-radius: 1.5rem; }
+.info-page h2 { margin: 0 0 1.25rem; font-size: 2.2rem; }
+.info-page h3 { margin: 2rem 0 0.6rem; font-size: 1.6rem; }
+.info-page p, .info-page li { font-size: 1.15rem; line-height: 1.6; max-width: 60ch; }
+.info-page blockquote { margin: 0 0 1rem; padding-left: 1rem; border-left: 4px solid #c9d6c8; font-size: 1.1rem; line-height: 1.6; }
+.info-page figure { margin: 1.5rem 0 0; }
+.info-page img { width: 100%; height: auto; border-radius: 0.75rem; }
+.info-page figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.95rem; }

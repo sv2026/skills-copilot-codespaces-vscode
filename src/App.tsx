@@ -8,6 +8,15 @@ import {
   type AnswerMap,
 } from './recommendationLogic'
 import { OPT } from './options'
+import { CharmPage } from './components/CharmPage'
+import { LearnPage } from './components/LearnPage'
+
+type Tab = 'help' | 'charm' | 'learn'
+const TABS: { id: Tab; label: string }[] = [
+  { id: 'help', label: 'Find help' },
+  { id: 'charm', label: 'Alongside Charm' },
+  { id: 'learn', label: 'Know the signs' },
+]
 
 const DOCUMENT_BOXES = [
   { key: 'required', title: 'Have these ready', className: 'required' },
@@ -21,6 +30,8 @@ function App() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
   const [answers, setAnswers] = useState<AnswerMap>({})
   const [showResults, setShowResults] = useState(false)
+  const [tab, setTab] = useState<Tab>('help')
+  const [menuOpen, setMenuOpen] = useState(false)
   const [showSafetyDetails, setShowSafetyDetails] = useState(false)
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0)
   const [stepPosition, setStepPosition] = useState({ cardId: '', index: 0 })
@@ -28,9 +39,9 @@ function App() {
   const headingRef = useRef<HTMLHeadingElement>(null)
 
   // Keep each screen in the browser history so the Back button returns to it.
-  const navKey = JSON.stringify({ currentQuestionIndex, showResults, currentSlideIndex, stepPosition })
+  const navKey = JSON.stringify({ tab, currentQuestionIndex, showResults, currentSlideIndex, stepPosition })
   useEffect(() => {
-    const nav = { currentQuestionIndex, showResults, currentSlideIndex, stepPosition }
+    const nav = { tab, currentQuestionIndex, showResults, currentSlideIndex, stepPosition }
     const saved = window.history.state as { nav?: typeof nav } | null
     if (!saved?.nav) {
       window.history.replaceState({ nav, answers }, '')
@@ -45,9 +56,11 @@ function App() {
   }, [answers])
   useEffect(() => {
     const onPop = (event: PopStateEvent) => {
-      const saved = event.state as { nav?: { currentQuestionIndex: number; showResults: boolean; currentSlideIndex: number; stepPosition: { cardId: string; index: number } }; answers?: AnswerMap } | null
+      const saved = event.state as { nav?: { tab?: Tab; currentQuestionIndex: number; showResults: boolean; currentSlideIndex: number; stepPosition: { cardId: string; index: number } }; answers?: AnswerMap } | null
       if (!saved?.nav) return
       setAnswers(saved.answers ?? {})
+      setTab(saved.nav.tab ?? 'help')
+      setMenuOpen(false)
       setCurrentQuestionIndex(saved.nav.currentQuestionIndex)
       setShowResults(saved.nav.showResults)
       setCurrentSlideIndex(saved.nav.currentSlideIndex)
@@ -148,10 +161,43 @@ function App() {
   return (
     <div className="app-shell">
       <header className="top-bar">
-        <h1>Washington Support Steps</h1>
-        <p>
-          Find help with housing, food, papers, school, and immigration in Western Washington.
-        </p>
+        <div className="brand-row">
+          <p className="brand">Alongside</p>
+          <button
+            type="button"
+            className="menu-button"
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+            onClick={() => setMenuOpen((value) => !value)}
+          >
+            <span aria-hidden="true">☰</span> Menu
+          </button>
+        </div>
+        {menuOpen && (
+          <nav id="site-menu" className="site-menu" aria-label="Main">
+            <ul>
+              {TABS.map((item) => (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    aria-current={tab === item.id ? 'page' : undefined}
+                    onClick={() => { setTab(item.id); setMenuOpen(false) }}
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        {tab === 'help' && (
+          <>
+            <h1>Washington Support Steps</h1>
+            <p>
+              Find help with housing, food, papers, school, and immigration in Western Washington.
+            </p>
+          </>
+        )}
         <div className="safety-actions">
           <button
             type="button"
@@ -186,7 +232,7 @@ function App() {
         </ul>
       </aside>
 
-      {!showResults ? (
+      {tab === 'charm' ? <CharmPage /> : tab === 'learn' ? <LearnPage /> : !showResults ? (
         <main className="wizard-card">
           {question && (
             <>
