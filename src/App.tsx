@@ -3,6 +3,7 @@ import '@fontsource-variable/montserrat'
 import '@fontsource-variable/playfair-display'
 import './App.css'
 import { REVIEW_NEEDED_ITEMS, type ActionCard } from './resourceData'
+import { walkthroughForLang } from './walkthroughsEs'
 import { VisualWalkthrough } from './components/VisualWalkthrough'
 import {
   buildVisibleQuestions,
@@ -348,7 +349,7 @@ function App() {
                         <details className="summary-panel walkthrough-panel">
                           <summary>{ui.pictures}</summary>
                           <div className="summary-panel-content">
-                            <VisualWalkthrough walkthrough={resource.walkthrough} />
+                            <VisualWalkthrough walkthrough={walkthroughForLang(resource.walkthrough, lang)} lang={lang} />
                           </div>
                         </details>
                       )}

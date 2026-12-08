@@ -229,7 +229,7 @@ const es: typeof en = {
   disclaimer: 'Los detalles pueden cambiar. Revisa antes de compartir información o pagar.',
   report: 'Avísanos si algo está mal',
   planEnglishNote:
-    'Las imágenes de los sitios web del gobierno están en inglés, igual que esos sitios. Si necesitas ayuda en español, llama al 211 y pregunta si la hay.',
+    'Algunas imágenes y sitios del gobierno están en inglés. Cada guía con imágenes dice cuáles.',
 }
 
 export const UI: Record<Lang, typeof en> = { en, es }

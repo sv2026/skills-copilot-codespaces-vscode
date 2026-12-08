@@ -30,7 +30,11 @@ def draw_arrow(draw, start, end):
 
 def annotate(item):
     image = Image.open(item['source']).convert('RGB')
+    if item.get('crop'):
+        image = image.crop(tuple(item['crop']))
     draw = ImageDraw.Draw(image)
+    for x1, y1, x2, y2 in item.get('redact', []):
+        draw.rectangle((x1, y1, x2, y2), fill=(255, 255, 255))
     for entry in item['boxes']:
         x1, y1, x2, y2 = entry['box']
         draw.rounded_rectangle((x1, y1, x2, y2), radius=8, outline=COLOR, width=4)

@@ -1,0 +1,128 @@
+{
+  "images": [
+    {
+      "source": "raw-es/wc-intro-es.png",
+      "output": "public/es-wc-intro.webp",
+      "crop": [
+        160,
+        0,
+        1120,
+        1340
+      ],
+      "boxes": [
+        {
+          "box": [
+            40,
+            356,
+            680,
+            490
+          ]
+        },
+        {
+          "box": [
+            814,
+            1270,
+            922,
+            1296
+          ],
+          "arrow": true
+        }
+      ]
+    },
+    {
+      "source": "raw-es/wc-needs-es.png",
+      "output": "public/es-wc-needs.webp",
+      "crop": [
+        160,
+        0,
+        1120,
+        1000
+      ],
+      "redact": [
+        [
+          600,
+          224,
+          930,
+          256
+        ]
+      ],
+      "boxes": [
+        {
+          "box": [
+            600,
+            408,
+            910,
+            440
+          ],
+          "arrow": true
+        },
+        {
+          "box": [
+            814,
+            834,
+            922,
+            862
+          ]
+        }
+      ]
+    },
+    {
+      "source": "raw-es/doh-birth-es.png",
+      "output": "public/es-doh-birth.webp",
+      "crop": [
+        340,
+        260,
+        1220,
+        1560
+      ],
+      "boxes": [
+        {
+          "box": [
+            66,
+            298,
+            850,
+            462
+          ],
+          "arrow": true
+        },
+        {
+          "box": [
+            76,
+            1100,
+            854,
+            1220
+          ]
+        }
+      ]
+    },
+    {
+      "source": "raw-es/ssa-card-es.png",
+      "output": "public/es-ssa-card.webp",
+      "crop": [
+        200,
+        180,
+        1160,
+        1400
+      ],
+      "boxes": [
+        {
+          "box": [
+            274,
+            324,
+            660,
+            364
+          ],
+          "arrow": true
+        },
+        {
+          "box": [
+            162,
+            1004,
+            550,
+            1028
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,8 @@ import { OPT } from './options'
 import { COUNTY_OPTIONS, QUESTIONS, getCardsForAnswers, type AnswerMap } from './recommendationLogic'
 import { REVIEW_NEEDED_ITEMS } from './resourceData'
 import { UI, translate } from './i18n'
+import { walkthroughForLang } from './walkthroughsEs'
+import { BIRTH_RECORD_WALKTHROUGH, SSA_CARD_WALKTHROUGH, WA_CONNECTION_WALKTHROUGH } from './walkthroughs'
 
 describe('Spanish', () => {
   it('translates every question, helper text, answer and review note', () => {
@@ -57,5 +59,17 @@ describe('plan cards in Spanish', () => {
       }
     }
     expect([...missing]).toEqual([])
+  })
+})
+
+describe('Spanish walkthroughs', () => {
+  it('keeps a link and an unreviewed label on every Spanish step', () => {
+    for (const wt of [WA_CONNECTION_WALKTHROUGH, BIRTH_RECORD_WALKTHROUGH, SSA_CARD_WALKTHROUGH]) {
+      const spanish = walkthroughForLang(wt, 'es')
+      expect(spanish.title).not.toBe(wt.title)
+      expect(spanish.steps.every((step) => step.sourceUrl)).toBe(true)
+      expect(spanish.steps[0].screenshotEvidence?.reviewedByHuman).toBe(false)
+      expect(walkthroughForLang(wt, 'en')).toBe(wt)
+    }
   })
 })
