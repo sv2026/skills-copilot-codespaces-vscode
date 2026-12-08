@@ -22,10 +22,20 @@ const TEXT = {
     ],
     powerTitle: 'Power and control',
     power1: 'Abuse is often about control. The person makes you afraid so they stay in charge. Hitting is often used to keep that control.',
-    power2: 'The wheel shows the ways it can happen. This is why leaving can be so hard. Help is out there.',
-    wheelAlt: 'The Power and Control Wheel. Power and Control is in the middle. Around it are: coercion and threats, intimidation, emotional abuse, isolation, minimizing, denying and blaming, using children, male privilege, and economic abuse. Physical and sexual violence is the outer ring.',
-    wheelSrc: '/power-and-control-wheel.jpg',
-    wheelCaption: 'Adapted from the Domestic Abuse Intervention Programs, as shared by Cleveland Clinic.',
+    power2: 'Control can look like this. This is why leaving can be so hard. Help is out there.',
+    tactics: [
+      ['Scaring you', 'Acting angry or dangerous so you are afraid to speak up.'],
+      ['Putting you down', 'Insults, name-calling, or making you feel small.'],
+      ['Cutting you off', 'Deciding who you see, where you go, and who you talk to.'],
+      ['Controlling money', 'Taking your pay, hiding money, or keeping you from working.'],
+      ['Using the kids', 'Threatening to take them or using them to make you do things.'],
+      ['Making threats', 'Saying they will hurt you, themselves, or someone you love.'],
+      ['Blaming you', 'Saying it did not happen, it is no big deal, or it is your fault.'],
+      ['Pushing you', 'Making you do things you do not want to do.'],
+      ['Using gender or roles', 'Saying they make all the choices, or treating you like a servant, because of who you are.'],
+    ],
+    wheelLinkPre: 'The Domestic Abuse Intervention Programs made a well-known picture of these called the',
+    wheelLink: 'Power and Control Wheel',
     faultTitle: 'It is never your fault',
     fault: ['Nobody deserves to be hurt.', 'It can happen to anyone.', 'You are not alone. Ask for help.'],
     helpTitle: 'Get help',
@@ -54,10 +64,20 @@ const TEXT = {
     ],
     powerTitle: 'Poder y control',
     power1: 'El abuso casi siempre trata de control. La persona te da miedo para seguir al mando. Los golpes se usan muchas veces para mantener ese control.',
-    power2: 'La rueda muestra las formas en que puede pasar. Por eso irse puede ser tan difícil. Hay ayuda disponible.',
-    wheelAlt: 'La Rueda de Poder y Control. En el centro dice Poder y Control. Alrededor están: intimidación, amenazas, abuso emocional, aislamiento, culpa, presión, control del dinero y usar tu género en tu contra.',
-    wheelSrc: '/rueda-de-poder-y-control.jpg',
-    wheelCaption: 'Imagen del Violence Intervention Program, basada en el modelo de los Domestic Abuse Intervention Programs.',
+    power2: 'El control puede verse así. Por eso irse puede ser tan difícil. Hay ayuda disponible.',
+    tactics: [
+      ['Darte miedo', 'Actuar enojado o peligroso para que tengas miedo de hablar.'],
+      ['Hacerte sentir poca cosa', 'Insultos, apodos o hacerte sentir pequeño o pequeña.'],
+      ['Aislarte', 'Decidir a quién ves, adónde vas y con quién hablas.'],
+      ['Controlar el dinero', 'Quedarse con tu pago, esconder el dinero o no dejarte trabajar.'],
+      ['Usar a los hijos', 'Amenazar con quitártelos o usarlos para que hagas cosas.'],
+      ['Hacer amenazas', 'Decir que te harán daño a ti, a sí mismos o a alguien que quieres.'],
+      ['Culparte', 'Decir que no pasó, que no es para tanto o que es tu culpa.'],
+      ['Presionarte', 'Obligarte a hacer cosas que no quieres hacer.'],
+      ['Usar el género o los roles', 'Decir que ellos toman todas las decisiones, o tratarte como sirviente o sirvienta, por quién eres.'],
+    ],
+    wheelLinkPre: 'Los Domestic Abuse Intervention Programs crearon un dibujo muy conocido sobre esto, llamado la',
+    wheelLink: 'Rueda de Poder y Control (en inglés)',
     faultTitle: 'Nunca es tu culpa',
     fault: ['Nadie merece que le hagan daño.', 'Le puede pasar a cualquiera.', 'No estás solo ni sola. Pide ayuda.'],
     helpTitle: 'Busca ayuda',
@@ -101,10 +121,15 @@ export function LearnPage({ lang }: { lang: Lang }) {
         <h3>{x.powerTitle}</h3>
         <p>{x.power1}</p>
         <p>{x.power2}</p>
-        <figure>
-          <img src={x.wheelSrc} alt={x.wheelAlt} />
-          <figcaption>{x.wheelCaption}</figcaption>
-        </figure>
+        <ul className="tactic-list">
+          {x.tactics.map(([name, text]) => (
+            <li key={name}><strong>{name}.</strong> {text}</li>
+          ))}
+        </ul>
+        <p>
+          {x.wheelLinkPre}{' '}
+          <a href="https://theduluthmodel.org/wheels/" target="_blank" rel="noreferrer">{x.wheelLink}</a>.
+        </p>
       </section>
 
       <section>
