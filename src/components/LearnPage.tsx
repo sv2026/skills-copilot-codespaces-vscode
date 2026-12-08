@@ -5,58 +5,63 @@ export function LearnPage() {
 
       <section>
         <h3>What a safe home looks like</h3>
-        <p>Everyone deserves to feel safe and loved at home, at any age.</p>
+        <p>Everyone deserves to feel safe and loved at home.</p>
         <p>
-          In a healthy home, people talk about their feelings and solve problems with respect.
-          Even when someone is angry or disagrees, everyone is still kind.
+          In a safe home, people talk about feelings. They solve problems with respect. Even
+          when someone is mad, they are still kind.
         </p>
       </section>
 
       <section>
         <h3>What is domestic violence?</h3>
-        <blockquote>
-          “A pattern of abusive behavior—or an incident or pattern of controlling, coercive, or
-          violent behavior—used to gain or maintain power and control over an intimate partner,
-          family member, or someone in a close domestic relationship.”
-          <cite>
-            {' '}
-            <a href="https://www.un.org/en/coronavirus/what-is-domestic-abuse" target="_blank" rel="noreferrer">
-              United Nations
-            </a>
-          </cite>
-        </blockquote>
         <p>
-          In simple words: someone uses threats, force, or fear to control a person they live
-          with or are close to.
+          Domestic violence is when someone uses fear, threats, or force to control a person
+          they live with or are close to.
+        </p>
+        <p>
+          The United Nations says it is{' '}
+          <a href="https://www.un.org/en/coronavirus/what-is-domestic-abuse" target="_blank" rel="noreferrer">
+            a pattern of abusive behavior used to gain or keep power and control
+          </a>{' '}
+          over a partner, a family member, or someone close.
         </p>
       </section>
 
       <section>
         <h3>What it looks like</h3>
-        <p>It is not only hitting. Emotional abuse can hurt just as much.</p>
+        <p>It is not only hitting. Words and fear can hurt just as much.</p>
         <ul>
           <li>Hitting, pushing, kicking, or throwing things</li>
-          <li>Being put down until you feel worthless, or yelled at</li>
-          <li>Threats, especially about money or visas</li>
-          <li>Being kept away from family or friends</li>
-          <li>Having your belongings broken</li>
+          <li>Yelling at you or making you feel worthless</li>
+          <li>Threats, like taking your money or your visa</li>
+          <li>Keeping you away from family and friends</li>
+          <li>Breaking your things</li>
         </ul>
       </section>
 
       <section>
         <h3>Power and control</h3>
         <p>
-          Abuse is often about control, not only pain. Fear, threats, and mind games keep one
-          person in power. Force is often used to keep that control.
+          Abuse is often about control. The person makes you afraid so they stay in charge.
+          Hitting is often used to keep that control.
         </p>
-        <p>This is why it can be so hard to leave. Help is available.</p>
+        <p>The wheel shows the ways it can happen. This is why leaving can be so hard. Help is out there.</p>
+        <figure>
+          <img
+            src="/power-and-control-wheel.jpg"
+            alt="The Power and Control Wheel. Power and Control is in the middle. Around it are: coercion and threats, intimidation, emotional abuse, isolation, minimizing, denying and blaming, using children, male privilege, and economic abuse. Physical and sexual violence is the outer ring."
+          />
+          <figcaption>
+            Adapted from the Domestic Abuse Intervention Programs, as shared by Cleveland Clinic.
+          </figcaption>
+        </figure>
       </section>
 
       <section>
         <h3>It is never your fault</h3>
         <ul>
-          <li>Nobody deserves to be abused.</li>
-          <li>Abuse can happen to anyone.</li>
+          <li>Nobody deserves to be hurt.</li>
+          <li>It can happen to anyone.</li>
           <li>You are not alone. Ask for help.</li>
         </ul>
       </section>

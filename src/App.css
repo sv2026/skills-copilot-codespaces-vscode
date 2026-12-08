@@ -283,11 +283,13 @@ button:disabled { opacity: 0.48; cursor: not-allowed; }
 
 .wizard-card .wizard-actions { margin-top: 3rem; }
 
-.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-.brand { margin: 0; font-size: 1.6rem; font-weight: 750; color: #48695b; }
-.menu-button { min-height: 2.75rem; }
+.brand-row { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; margin-bottom: 1.5rem; }
+.brand, .menu-button { font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif; font-style: italic; }
+.brand { margin: 0; order: 2; font-size: clamp(4.5rem, 20vw, 8rem); font-weight: 700; line-height: 1; color: #2f5a49; }
+.menu-button { order: 1; min-height: 3.5rem; padding: 0.6rem 1.4rem; font-size: 1.8rem; font-weight: 700; }
+.site-menu button { font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif; font-style: italic; font-size: 1.6rem; }
 .site-menu ul { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: 0.5rem; }
-.site-menu button { width: 100%; text-align: left; font-size: 1.2rem; background: #fffefa; color: inherit; border: 2px solid #c9d6c8; }
+.site-menu button { width: 100%; text-align: left; background: #fffefa; color: inherit; border: 2px solid #c9d6c8; }
 .site-menu button[aria-current='page'] { background: #e7eee6; font-weight: 700; }
 .info-page { max-width: 44rem; margin: 0 auto 2rem; padding: clamp(1.25rem, 4vw, 2.5rem); background: #fffefa; border-radius: 1.5rem; }
 .info-page h2 { margin: 0 0 1.25rem; font-size: 2.2rem; }
