@@ -12,33 +12,45 @@ import {
 import { OPT } from './options'
 import { CharmPage } from './components/CharmPage'
 import { LearnPage } from './components/LearnPage'
+import { LANGUAGES, UI, translate, type Lang } from './i18n'
 
 type Tab = 'help' | 'charm' | 'learn'
-const TABS: { id: Tab; label: string }[] = [
-  { id: 'help', label: 'Find help' },
-  { id: 'charm', label: 'Alongside Charm' },
-  { id: 'learn', label: 'Know the signs' },
-]
+const TAB_IDS: Tab[] = ['help', 'charm', 'learn']
 
 const DOCUMENT_BOXES = [
-  { key: 'required', title: 'Have these ready', className: 'required' },
-  { key: 'helpful', title: 'Nice to have', className: 'helpful' },
-  { key: 'alternativesToConfirm', title: 'Ask about these', className: 'confirm' },
-  { key: 'unverified', title: 'Please remember', className: 'caution' },
+  { key: 'required', className: 'required' },
+  { key: 'helpful', className: 'helpful' },
+  { key: 'alternativesToConfirm', className: 'confirm' },
+  { key: 'unverified', className: 'caution' },
 ] as const
 
-const PLAN_TITLE = 'Your plan'
+const initialLang = (): Lang => {
+  try {
+    return localStorage.getItem('lang') === 'es' ? 'es' : 'en'
+  } catch {
+    return 'en'
+  }
+}
+
 function App() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
   const [answers, setAnswers] = useState<AnswerMap>({})
   const [showResults, setShowResults] = useState(false)
   const [tab, setTab] = useState<Tab>('help')
+  const [lang, setLang] = useState<Lang>(initialLang)
+  const ui = UI[lang]
+  const t = (text: string) => translate(lang, text)
   const [menuOpen, setMenuOpen] = useState(false)
   const [showSafetyDetails, setShowSafetyDetails] = useState(false)
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0)
   const [stepPosition, setStepPosition] = useState({ cardId: '', index: 0 })
 
   const headingRef = useRef<HTMLHeadingElement>(null)
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+    try { localStorage.setItem('lang', lang) } catch { /* storage may be blocked */ }
+  }, [lang])
 
   // Keep each screen in the browser history so the Back button returns to it.
   const navKey = JSON.stringify({ tab, currentQuestionIndex, showResults, currentSlideIndex, stepPosition })
@@ -165,6 +177,14 @@ function App() {
       <header className="top-bar">
         <div className="brand-row">
           <p className="brand">Alongside</p>
+          <label className="lang-picker">
+            <span className="visually-hidden">{ui.language}</span>
+            <select value={lang} onChange={(event) => setLang(event.target.value as Lang)} aria-label={ui.language}>
+              {LANGUAGES.map((item) => (
+                <option key={item.id} value={item.id} lang={item.id}>{item.label}</option>
+              ))}
+            </select>
+          </label>
           <button
             type="button"
             className="menu-button"
@@ -172,20 +192,20 @@ function App() {
             aria-controls="site-menu"
             onClick={() => setMenuOpen((value) => !value)}
           >
-            <span aria-hidden="true">☰</span> Menu
+            <span aria-hidden="true">☰</span> {ui.menu}
           </button>
         </div>
         {menuOpen && (
-          <nav id="site-menu" className="site-menu" aria-label="Main">
+          <nav id="site-menu" className="site-menu" aria-label={ui.mainNav}>
             <ul>
-              {TABS.map((item) => (
-                <li key={item.id}>
+              {TAB_IDS.map((id) => (
+                <li key={id}>
                   <button
                     type="button"
-                    aria-current={tab === item.id ? 'page' : undefined}
-                    onClick={() => { setTab(item.id); setMenuOpen(false) }}
+                    aria-current={tab === id ? 'page' : undefined}
+                    onClick={() => { setTab(id); setMenuOpen(false) }}
                   >
-                    {item.label}
+                    {ui.tabs[id]}
                   </button>
                 </li>
               ))}
@@ -194,10 +214,8 @@ function App() {
         )}
         {tab === 'help' && (
           <>
-            <h1>Washington Support Steps</h1>
-            <p>
-              Find help with housing, food, papers, school, and immigration in Western Washington.
-            </p>
+            <h1>{ui.title}</h1>
+            <p>{ui.tagline}</p>
           </>
         )}
         <div className="safety-actions">
@@ -206,44 +224,44 @@ function App() {
             className="leave-button"
             onClick={() => window.location.replace('https://www.weather.gov/')}
           >
-            Leave this page now
+            {ui.leave}
           </button>
           <button
             type="button"
             className="link-button"
             onClick={() => setShowSafetyDetails((value) => !value)}
           >
-            Privacy and safety
+            {ui.privacy}
           </button>
         </div>
         {showSafetyDetails && (
           <div className="notice" role="note">
-            <p>The leave button does not erase your history. A private window can help.</p>
-            <p>We do not save your answers or track you.</p>
+            <p>{ui.privacy1}</p>
+            <p>{ui.privacy2}</p>
           </div>
         )}
       </header>
 
       <aside className="emergency-box" aria-labelledby="emergency-title">
-        <h2 id="emergency-title">Need help right now?</h2>
+        <h2 id="emergency-title">{ui.emergencyTitle}</h2>
         <ul>
-          <li><strong>In danger:</strong> call <a href="tel:911">911</a></li>
-          <li><strong>Food, housing, or other help:</strong> call or text <a href="tel:211">211</a> (<a href="https://wa211.org/" target="_blank" rel="noreferrer">wa211.org</a>)</li>
-          <li><strong>Feeling hopeless or in crisis:</strong> call or text <a href="tel:988">988</a></li>
-          <li><strong>Unsafe at home:</strong> call <a href="tel:18007997233">1-800-799-7233</a> (<a href="https://www.thehotline.org/" target="_blank" rel="noreferrer">thehotline.org</a>)</li>
+          <li><strong>{ui.inDanger}</strong> {ui.inDangerRest} <a href="tel:911">911</a></li>
+          <li><strong>{ui.foodHousing}</strong> {ui.callOrText} <a href="tel:211">211</a> (<a href="https://wa211.org/" target="_blank" rel="noreferrer">wa211.org</a>)</li>
+          <li><strong>{ui.crisis}</strong> {ui.callOrText} <a href="tel:988">988</a></li>
+          <li><strong>{ui.unsafe}</strong> {ui.inDangerRest} <a href="tel:18007997233">1-800-799-7233</a> (<a href="https://www.thehotline.org/" target="_blank" rel="noreferrer">thehotline.org</a>)</li>
         </ul>
       </aside>
 
-      {tab === 'charm' ? <CharmPage /> : tab === 'learn' ? <LearnPage /> : !showResults ? (
+      {tab === 'charm' ? <CharmPage lang={lang} /> : tab === 'learn' ? <LearnPage lang={lang} /> : !showResults ? (
         <main className="wizard-card">
           {question && (
             <>
               <div className="progress-row">
-                <p>Question {safeQuestionIndex + 1} of {visibleQuestions.length}</p>
+                <p>{ui.question(safeQuestionIndex + 1, visibleQuestions.length)}</p>
               </div>
-              <h2 ref={headingRef} tabIndex={-1}>{question.prompt}</h2>
-              {question.helperText && <p className="helper-text">{question.helperText}</p>}
-                <ul className="option-list" role={question.multiSelect ? 'group' : 'radiogroup'} aria-label={question.prompt}>
+              <h2 ref={headingRef} tabIndex={-1}>{t(question.prompt)}</h2>
+              {question.helperText && <p className="helper-text">{t(question.helperText)}</p>}
+                <ul className="option-list" role={question.multiSelect ? 'group' : 'radiogroup'} aria-label={t(question.prompt)}>
                   {question.options?.map((option) => {
                     const isSelected = selectedOptions.includes(option)
                     return (
@@ -258,7 +276,7 @@ function App() {
                             checked={isSelected}
                             onChange={() => onToggleOption(option)}
                           />
-                          <span>{option}</span>
+                          <span>{t(option)}</span>
                         </label>
                       </li>
                     )
@@ -271,12 +289,12 @@ function App() {
                   disabled={safeQuestionIndex === 0}
                   className="secondary"
                 >
-                  ← Back
+                  {ui.back}
                 </button>
                 <button type="button" onClick={onContinue} disabled={!canContinue}>
                   {safeQuestionIndex === visibleQuestions.length - 1
-                    ? 'See my plan'
-                    : 'Next →'}
+                    ? ui.seePlan
+                    : ui.next}
                 </button>
               </div>
             </>
@@ -284,32 +302,31 @@ function App() {
         </main>
       ) : (
         <main className="results-shell">
-          <h2 ref={headingRef} tabIndex={-1}>{PLAN_TITLE}</h2>
-          <p className="intro">Only contact people in a way that is safe for you.</p>
+          <h2 ref={headingRef} tabIndex={-1}>{ui.yourPlan}</h2>
+          <p className="intro">{ui.safeContact}</p>
+          {lang !== 'en' && <p className="notice-inline">{ui.planEnglishNote}</p>}
 
           {!activeCard && (
             <p className="notice-inline">
-              We could not find steps for your answers. Go back and pick at least one topic. You can also call or text <a href="tel:211">211</a> and ask where to start.
+              {ui.noSteps} <a href="tel:211">211</a> {ui.noStepsEnd}
             </p>
           )}
 
           {activeCard && (
             <section className="slide-card" aria-live="polite">
               <div className="slide-header">
-                <p>
-                  Part {safeSlideIndex + 1} of {planCards.length}
-                </p>
-                <p className={`category ${activeCard.category}`}>{activeCard.category.toUpperCase()}</p>
+                <p>{ui.part(safeSlideIndex + 1, planCards.length)}</p>
+                <p className={`category ${activeCard.category}`}>{ui.categories[activeCard.category]}</p>
               </div>
               <h3>{activeCard.title}</h3>
               {activeCard.whyThisMatters && (
                 <p>
-                  <strong>Why this matters:</strong> {activeCard.whyThisMatters}
+                  <strong>{ui.why}</strong> {activeCard.whyThisMatters}
                 </p>
               )}
 
               <div className="step-card">
-                <p className="step-count">Step {stepIndex + 1} of {activeCard.steps.length}</p>
+                <p className="step-count">{ui.step(stepIndex + 1, activeCard.steps.length)}</p>
                 <p className="step-text">{activeCard.steps[stepIndex]}</p>
               {stepResources.length > 0 && (
                 <ul className="resource-list">
@@ -321,15 +338,15 @@ function App() {
                         </a>
                       )}
                       {resource.note && <p className="resource-note">{resource.note}</p>}
-                      {resource.cost && <p className="resource-cost"><strong>Cost:</strong> {resource.cost}</p>}
+                      {resource.cost && <p className="resource-cost"><strong>{ui.cost}</strong> {resource.cost}</p>}
                       {resource.phone && (
                         <p className="resource-phone">
-                          <a className="call-link" href={`tel:${resource.phone.split(',')[0].replace(/[^\d]/g, '')}`}>Call {resource.phone}</a>
+                          <a className="call-link" href={`tel:${resource.phone.split(',')[0].replace(/[^\d]/g, '')}`}>{ui.call} {resource.phone}</a>
                         </p>
                       )}
                       {resource.requiresWalkthrough && resource.walkthrough && (
                         <details className="summary-panel walkthrough-panel">
-                          <summary>See pictures of each step</summary>
+                          <summary>{ui.pictures}</summary>
                           <div className="summary-panel-content">
                             <VisualWalkthrough walkthrough={resource.walkthrough} />
                           </div>
@@ -340,14 +357,14 @@ function App() {
                 </ul>
               )}
 
-              <h4>Steps</h4>
+              <h4>{ui.steps}</h4>
                 {activeCard.steps.length > 1 && (
                   <div className="step-controls">
                     <button type="button" className="secondary" disabled={stepIndex === 0} onClick={() => goToStep(stepIndex - 1)}>
-                      ← Back
+                      {ui.back}
                     </button>
                     <button type="button" disabled={onLastStep} onClick={() => goToStep(stepIndex + 1)}>
-                      Next step →
+                      {ui.nextStep}
                     </button>
                   </div>
                 )}
@@ -357,12 +374,12 @@ function App() {
                 <>
               {Object.values(activeCard.usefulDocuments).some((list) => list.length > 0) && (
                 <>
-                  <h4>Good to know</h4>
+                  <h4>{ui.goodToKnow}</h4>
                   <div className="document-grid">
-                    {DOCUMENT_BOXES.map(({ key, title, className }) =>
+                    {DOCUMENT_BOXES.map(({ key, className }) =>
                       activeCard.usefulDocuments[key].length > 0 ? (
                         <div key={key} className={`info-card ${className}`}>
-                          <h5>{title}</h5>
+                          <h5>{ui.docBoxes[key]}</h5>
                           <ul>
                             {activeCard.usefulDocuments[key].map((item) => (
                               <li key={item}>{item}</li>
@@ -379,12 +396,12 @@ function App() {
                 <div className="supporting-message">
                   {activeCard.missingDocsPlan && (
                     <p>
-                      <strong>Next:</strong> {activeCard.missingDocsPlan}
+                      <strong>{ui.nextLabel}</strong> {activeCard.missingDocsPlan}
                     </p>
                   )}
                   {activeCard.endGoal && (
                     <p>
-                      <strong>Goal:</strong> {activeCard.endGoal}
+                      <strong>{ui.goal}</strong> {activeCard.endGoal}
                     </p>
                   )}
                 </div>
@@ -402,7 +419,7 @@ function App() {
               disabled={safeSlideIndex === 0}
               onClick={() => setCurrentSlideIndex(Math.max(safeSlideIndex - 1, 0))}
             >
-              ← Previous part
+              {ui.prevPart}
             </button>
             <button
               type="button"
@@ -411,12 +428,12 @@ function App() {
                 setCurrentSlideIndex(Math.min(safeSlideIndex + 1, planCards.length - 1))
               }
             >
-              Next part →
+              {ui.nextPart}
             </button>
           </div>
 
           <details className="summary-panel overview-panel">
-            <summary>See all parts of my plan</summary>
+            <summary>{ui.allParts}</summary>
             <div className="summary-panel-content">
               <section className="section-overview">
                 <ul>
@@ -433,14 +450,14 @@ function App() {
           </details>
 
           <details className="summary-panel">
-            <summary>See my answers</summary>
+            <summary>{ui.myAnswers}</summary>
             <div className="summary-panel-content">
               <section className="answers-review">
                 <ul>
                   {visibleQuestions.map((item) => (
                     <li key={item.id}>
-                      <p>{item.prompt}</p>
-                      <p>{(activeAnswers[item.id]?.length ? activeAnswers[item.id] : ['No answer']).join(', ')}</p>
+                      <p>{t(item.prompt)}</p>
+                      <p>{(activeAnswers[item.id]?.length ? activeAnswers[item.id].map(t) : [ui.noAnswer]).join(', ')}</p>
                     </li>
                   ))}
                 </ul>
@@ -449,12 +466,12 @@ function App() {
           </details>
 
           <details className="summary-panel">
-            <summary>Things we are still checking</summary>
+            <summary>{ui.stillChecking}</summary>
             <div className="summary-panel-content">
               <section className="manual-review">
                 <ul>
                   {REVIEW_NEEDED_ITEMS.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item}>{t(item)}</li>
                   ))}
                 </ul>
               </section>
@@ -463,22 +480,22 @@ function App() {
 
           <div className="results-footer">
             <button type="button" className="secondary" onClick={onBack}>
-              Change my answers
+              {ui.changeAnswers}
             </button>
             <button type="button" onClick={onStartOver}>
-              Start over
+              {ui.startOver}
             </button>
           </div>
 
           <p className="disclaimer">
-            Details can change. Check before you share information or pay.
+            {ui.disclaimer}
           </p>
           <a
             href="https://github.com/sv2026/skills-copilot-codespaces-vscode/issues/new?title=Outdated%20resource%20information&body=Please%20describe%20which%20resource%20or%20requirement%20needs%20review.%20Do%20not%20include%20personal%20information."
             target="_blank"
             rel="noreferrer"
           >
-            Tell us if something is wrong
+            {ui.report}
           </a>
         </main>
       )}
