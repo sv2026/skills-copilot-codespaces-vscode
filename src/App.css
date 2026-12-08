@@ -7,25 +7,29 @@
   --paper: #fffefa;
   --soft: #edf3ec;
   --radius: 1.5rem;
-  --shadow: 0 18px 55px rgba(37, 69, 54, 0.07);
+  --shadow: 0 1px 3px rgba(37, 69, 54, 0.08);
+  --bg: #f1f4ee;
+  --display: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
 }
 
 body {
-  background: radial-gradient(ellipse at 10% 0%, #e1ece0 0, transparent 38rem),
-    linear-gradient(160deg, #f3f5ef, #f7f5ee 75%);
+  background: var(--bg);
   color: var(--ink);
   font-size: 1.125rem;
   line-height: 1.6;
 }
 
 .app-shell {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) 4rem;
+  padding: 1.25rem clamp(1.25rem, 4vw, 2rem) 4rem;
 }
+.app-shell > :where(:not(.top-bar)), .top-bar > :where(:not(.brand-row, .site-menu)) {
+  max-width: 860px;
+  margin-inline: auto;
+}
+h1, h2, h3, h4, h5, h6 { font-family: var(--display); }
 
 .top-bar {
-  padding: clamp(1.5rem, 4vw, 2.8rem) clamp(0.25rem, 1vw, 0.6rem) 2rem;
+  padding: 0 0 2rem;
 }
 
 .eyebrow {
@@ -38,7 +42,6 @@ body {
 }
 
 h1, h2, .slide-card h3 {
-  font-family: Georgia, "Times New Roman", serif;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.12;
@@ -46,15 +49,13 @@ h1, h2, .slide-card h3 {
 }
 
 .top-bar h1 {
-  max-width: 13ch;
-  margin: 0;
-  font-size: clamp(2.5rem, 7vw, 4rem);
+  margin-block: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
   font-weight: 700;
 }
 
 .top-bar > p:not(.eyebrow) {
-  max-width: 42rem;
-  margin: 1.15rem 0 0;
+  margin-block: 1.15rem 0;
   color: var(--muted);
   font-size: 1.3rem;
 }
@@ -67,6 +68,7 @@ h1, h2, .slide-card h3 {
 }
 
 .safety-actions { margin-top: 1.7rem; }
+.top-bar > .notice { margin-top: 1rem; }
 .wizard-actions, .slide-controls, .results-footer {
   justify-content: space-between;
   margin-top: 2rem;
@@ -130,7 +132,7 @@ button:disabled { opacity: 0.48; cursor: not-allowed; }
 .wizard-card .helper-text { margin: 1.25rem 0 0; max-width: 60ch; line-height: 1.55; }
 .wizard-card h2, .results-shell > h2 {
   margin: 0;
-  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
 }
 .helper-text, .intro { margin: 0.8rem 0 0; color: var(--muted); font-size: 1.25rem; }
 
@@ -283,12 +285,13 @@ button:disabled { opacity: 0.48; cursor: not-allowed; }
 
 .wizard-card .wizard-actions { margin-top: 3rem; }
 
-.brand-row { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; margin-bottom: 1.5rem; }
-.brand, .menu-button { font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif; font-style: italic; }
-.brand { margin: 0; order: 2; font-size: clamp(4.5rem, 20vw, 8rem); font-weight: 700; line-height: 1; color: #2f5a49; }
-.menu-button { order: 1; min-height: 3.5rem; padding: 0.6rem 1.4rem; font-size: 1.8rem; font-weight: 700; }
-.site-menu button { font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif; font-style: italic; font-size: 1.6rem; }
-.site-menu ul { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: 0.5rem; }
+.brand-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-bottom: 2.5rem; }
+.brand, .menu-button, .site-menu button { font-family: var(--display); }
+.brand { margin: 0; order: 2; font-size: clamp(2.25rem, 7vw, 3.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: var(--deep); }
+.menu-button { order: 1; min-height: 3.5rem; padding: 0.6rem 1.4rem; font-size: 1.25rem; font-weight: 700; }
+.site-menu { max-width: 24rem; }
+.site-menu button { font-size: 1.15rem; font-weight: 600; }
+.site-menu ul { list-style: none; margin: -1rem 0 2rem; padding: 0; display: grid; gap: 0.5rem; }
 .site-menu button { width: 100%; text-align: left; background: #fffefa; color: inherit; border: 2px solid #c9d6c8; }
 .site-menu button[aria-current='page'] { background: #e7eee6; font-weight: 700; }
 .info-page { max-width: 44rem; margin: 0 auto 2rem; padding: clamp(1.25rem, 4vw, 2.5rem); background: #fffefa; border-radius: 1.5rem; }
