@@ -3,6 +3,7 @@ import '@fontsource-variable/montserrat'
 import '@fontsource-variable/playfair-display'
 import './App.css'
 import { REVIEW_NEEDED_ITEMS, type ActionCard } from './resourceData'
+import { walkthroughForLang } from './walkthroughsEs'
 import { VisualWalkthrough } from './components/VisualWalkthrough'
 import {
   buildVisibleQuestions,
@@ -318,7 +319,7 @@ function App() {
                 <p>{ui.part(safeSlideIndex + 1, planCards.length)}</p>
                 <p className={`category ${activeCard.category}`}>{ui.categories[activeCard.category]}</p>
               </div>
-              <h3>{activeCard.title}</h3>
+              <h3>{t(activeCard.title)}</h3>
               {activeCard.whyThisMatters && (
                 <p>
                   <strong>{ui.why}</strong> {activeCard.whyThisMatters}
@@ -327,18 +328,18 @@ function App() {
 
               <div className="step-card">
                 <p className="step-count">{ui.step(stepIndex + 1, activeCard.steps.length)}</p>
-                <p className="step-text">{activeCard.steps[stepIndex]}</p>
+                <p className="step-text">{t(activeCard.steps[stepIndex])}</p>
               {stepResources.length > 0 && (
                 <ul className="resource-list">
                   {stepResources.map((resource) => (
                     <li key={`${activeCard.id}-${resource.label}-${resource.url ?? resource.phone ?? ''}`} className="resource-card">
                       {resource.url && (
                         <a href={resource.url} target="_blank" rel="noreferrer">
-                          {resource.label} <span aria-hidden="true">↗</span>
+                          {t(resource.label)} <span aria-hidden="true">↗</span>
                         </a>
                       )}
-                      {resource.note && <p className="resource-note">{resource.note}</p>}
-                      {resource.cost && <p className="resource-cost"><strong>{ui.cost}</strong> {resource.cost}</p>}
+                      {resource.note && <p className="resource-note">{t(resource.note)}</p>}
+                      {resource.cost && <p className="resource-cost"><strong>{ui.cost}</strong> {t(resource.cost)}</p>}
                       {resource.phone && (
                         <p className="resource-phone">
                           <a className="call-link" href={`tel:${resource.phone.split(',')[0].replace(/[^\d]/g, '')}`}>{ui.call} {resource.phone}</a>
@@ -348,7 +349,7 @@ function App() {
                         <details className="summary-panel walkthrough-panel">
                           <summary>{ui.pictures}</summary>
                           <div className="summary-panel-content">
-                            <VisualWalkthrough walkthrough={resource.walkthrough} />
+                            <VisualWalkthrough walkthrough={walkthroughForLang(resource.walkthrough, lang)} lang={lang} />
                           </div>
                         </details>
                       )}
@@ -382,7 +383,7 @@ function App() {
                           <h5>{ui.docBoxes[key]}</h5>
                           <ul>
                             {activeCard.usefulDocuments[key].map((item) => (
-                              <li key={item}>{item}</li>
+                              <li key={item}>{t(item)}</li>
                             ))}
                           </ul>
                         </div>
@@ -440,7 +441,7 @@ function App() {
                   {planCards.map((card, index) => (
                     <li key={card.id}>
                       <button type="button" className="overview-link" onClick={() => setCurrentSlideIndex(index)}>
-                        {index + 1}. {card.title}
+                        {index + 1}. {t(card.title)}
                       </button>
                     </li>
                   ))}

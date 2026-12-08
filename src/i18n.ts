@@ -1,3 +1,5 @@
+import { ES_PLAN, ES_PATTERNS } from './i18nPlan'
+
 export type Lang = 'en' | 'es'
 
 export const LANGUAGES: { id: Lang; label: string }[] = [
@@ -86,8 +88,33 @@ const ES: Record<string, string> = {
     'No revisamos cuánto hay que esperar para un refugio, quién puede quedarse ni qué papeles piden.',
 }
 
+const lookup = (text: string): string | undefined => {
+  const exact = ES[text] ?? ES_PLAN[text]
+  if (exact) return exact
+  for (const [pattern, build] of ES_PATTERNS) {
+    const match = text.match(pattern)
+    if (match) return build(match, (part) => lookup(part) ?? part)
+  }
+  return undefined
+}
+
+// Steps are joined from several sentences, so fall back to translating each sentence.
+const translateEs = (text: string): string => {
+  const whole = lookup(text)
+  if (whole) return whole
+  const parts = text.split(/(?<=[.?!])\s+/)
+  if (parts.length < 2) return text
+  const out: string[] = []
+  for (const part of parts) {
+    const hit = lookup(part)
+    if (!hit) return text
+    out.push(hit)
+  }
+  return out.join(' ')
+}
+
 export const translate = (lang: Lang, text: string): string =>
-  lang === 'es' ? (ES[text] ?? text) : text
+  lang === 'es' ? translateEs(text) : text
 
 
 const en = {
@@ -202,7 +229,7 @@ const es: typeof en = {
   disclaimer: 'Los detalles pueden cambiar. Revisa antes de compartir información o pagar.',
   report: 'Avísanos si algo está mal',
   planEnglishNote:
-    'Los pasos de tu plan todavía están en inglés. Si necesitas ayuda en español, llama al 211 y pregunta si la hay.',
+    'Algunas imágenes y sitios del gobierno están en inglés. Cada guía con imágenes dice cuáles.',
 }
 
 export const UI: Record<Lang, typeof en> = { en, es }
