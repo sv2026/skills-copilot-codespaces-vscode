@@ -25,6 +25,7 @@ const ENGLISH_ONLY = new Set([
   'https://dcyf.wa.gov/services/housing-basic-needs/basic-needs-community-resource-directory',
   'https://doh.wa.gov/licenses-permits-and-certificates/vital-records/vital-records-no-fee-specific-circumstances',
   'https://www.voaww.org/connect',
+  'https://www.piercecountywa.gov/4809/Find-Housing-Help',
   'https://lewiscountywa.gov/departments/public-health/social-services/homeless-and-housing-program/',
   'https://olycap.org/housing-services',
   'https://serenityhouseclallam.org/coordinated-entry/',
