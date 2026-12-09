@@ -14,6 +14,7 @@ import { OPT } from './options'
 import { CharmPage } from './components/CharmPage'
 import { LearnPage } from './components/LearnPage'
 import { LANGUAGES, UI, translate, type Lang } from './i18n'
+import { linkFor } from './i18nLinks'
 
 type Tab = 'help' | 'charm' | 'learn'
 const TAB_IDS: Tab[] = ['help', 'charm', 'learn']
@@ -333,11 +334,15 @@ function App() {
                 <ul className="resource-list">
                   {stepResources.map((resource) => (
                     <li key={`${activeCard.id}-${resource.label}-${resource.url ?? resource.phone ?? ''}`} className="resource-card">
-                      {resource.url && (
-                        <a href={resource.url} target="_blank" rel="noreferrer">
-                          {t(resource.label)} <span aria-hidden="true">↗</span>
-                        </a>
-                      )}
+                      {resource.url && (() => {
+                        const target = linkFor(lang, resource.url)
+                        return (
+                          <a href={target.href} target="_blank" rel="noreferrer">
+                            {t(resource.label)} <span aria-hidden="true">↗</span>
+                            {target.englishOnly && ` ${ui.englishPage}`}
+                          </a>
+                        )
+                      })()}
                       {resource.note && <p className="resource-note">{t(resource.note)}</p>}
                       {resource.cost && <p className="resource-cost"><strong>{ui.cost}</strong> {t(resource.cost)}</p>}
                       {resource.phone && (
